@@ -1,4 +1,4 @@
-<!-- Прев'ю для Telegram / Discord / Viber -->
+<!-- Прев'ю для месенджерів -->
 <meta property="og:title" content="Beta v1.0 — Інтерактивний прототип">
 <meta property="og:description" content="Тестова збірка нового веб-проєкту. Натисніть, щоб запустити демо в браузері.">
 <meta property="og:image" content="https://wikimedia.org">
@@ -39,14 +39,18 @@
         width: 100%;
     }
     .btn:hover { background-color: #2ea043; }
-    video {
+    #player-container {
         display: none;
         position: fixed;
         top: 0; left: 0;
         width: 100vw; height: 100vh;
-        object-fit: cover;
         background: #000;
         z-index: 999;
+    }
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
     }
 </style>
 <div class="card" id="ui-box">
@@ -55,19 +59,15 @@
     <button class="btn" onclick="startPrank()">Запустити демо</button>
 </div>
 
-<video id="rick-video" playsinline loop>
-    <source src="https://github.io" type="video/mp4">
-</video>
+<div id="player-container"></div>
 
 <script>
     function startPrank() {
-        const box = document.getElementById('ui-box');
-        const vid = document.getElementById('rick-video');
-        box.style.display = 'none';
-        vid.style.display = 'block';
-        vid.play();
-        if (vid.requestFullscreen) {
-            vid.requestFullscreen().catch(() => {});
-        }
+        document.getElementById('ui-box').style.display = 'none';
+        const container = document.getElementById('player-container');
+        container.style.display = 'block';
+        
+        // Підвантажуємо відео тільки в момент кліку, щоб 100% спрацював автозапуск зі звуком
+        container.innerHTML = '<iframe src="https://youtube.com" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
     }
 </script>
