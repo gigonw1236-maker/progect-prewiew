@@ -1,7 +1,73 @@
-<!-- Ці теги формують фейкове прев'ю в Telegram / Discord -->
-<meta property="og:title" content="Офіційне оновлення матеріалів — 2026">
-<meta property="og:description" content="Натисніть, щоб переглянути актуальний список змін та файлів.">
+<!-- Прев'ю для Telegram / Discord / Viber -->
+<meta property="og:title" content="Beta v1.0 — Інтерактивний прототип">
+<meta property="og:description" content="Тестова збірка нового веб-проєкту. Натисніть, щоб запустити демо в браузері.">
 <meta property="og:image" content="https://wikimedia.org">
 
-<!-- Миттєве перенаправлення на відео (або встав свій лінк) -->
-<meta http-equiv="refresh" content="0; url=https://github.io">
+<style>
+    body {
+        margin: 0;
+        background-color: #0d1117;
+        color: #c9d1d9;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+    .card {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 32px;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    h2 { margin-top: 0; color: #f0f6fc; font-size: 20px; }
+    p { font-size: 14px; color: #8b949e; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+        background-color: #238636;
+        color: #ffffff;
+        border: none;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        width: 100%;
+    }
+    .btn:hover { background-color: #2ea043; }
+    video {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        object-fit: cover;
+        background: #000;
+        z-index: 999;
+    }
+</style>
+<div class="card" id="ui-box">
+    <h2>🚀 Проєкт готовий до тесту</h2>
+    <p>Збірка успішно завантажена (v1.0.4-beta). Натисніть кнопку нижче, щоб ініціалізувати інтерфейс.</p>
+    <button class="btn" onclick="startPrank()">Запустити демо</button>
+</div>
+
+<video id="rick-video" playsinline loop>
+    <source src="https://github.io" type="video/mp4">
+</video>
+
+<script>
+    function startPrank() {
+        const box = document.getElementById('ui-box');
+        const vid = document.getElementById('rick-video');
+        box.style.display = 'none';
+        vid.style.display = 'block';
+        vid.play();
+        if (vid.requestFullscreen) {
+            vid.requestFullscreen().catch(() => {});
+        }
+    }
+</script>
